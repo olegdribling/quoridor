@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quoridor</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <div class="player-bar" id="bar-p2">
+      <div class="player-label p2-label">
+        <span class="crown">♞</span>
+        <span class="player-name" id="p2-name">Игрок II</span>
+      </div>
+      <div class="wall-count p2-count">
+        <span class="wall-icon">🧱</span>
+        <span id="p2-walls">10</span>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div class="controls hidden" id="controls">
+      <button class="mode-btn active" id="btn-pawn">
+        <span class="btn-icon">♞</span>
+        <span class="btn-label">Ход</span>
+      </button>
+      <button class="mode-btn" id="btn-wall-h">
+        <span class="btn-icon">━</span>
+        <span class="btn-label">Стена ↔</span>
+      </button>
+      <button class="mode-btn" id="btn-wall-v">
+        <span class="btn-icon">┃</span>
+        <span class="btn-label">Стена ↕</span>
+      </button>
+    </div>
+
+    <div class="player-bar" id="bar-p1">
+      <div class="player-label p1-label">
+        <span class="crown">♟</span>
+        <span class="player-name" id="p1-name">Игрок I</span>
+      </div>
+      <div class="wall-count p1-count">
+        <span class="wall-icon">🧱</span>
+        <span id="p1-walls">10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start screen -->
+  <div class="overlay" id="start-screen">
+    <div class="overlay-card start-card">
+      <div class="game-title">Quoridor</div>
+      <div class="game-subtitle">Средневековый лабиринт</div>
+      <div class="mode-buttons">
+        <button class="start-btn" id="btn-two-players">
+          <span class="start-btn-icon">♟♟</span>
+          <span>Два игрока</span>
+        </button>
+        <div class="start-divider">Против компьютера</div>
+        <button class="start-btn" id="btn-ai-i-first">
+          <span class="start-btn-icon">♟⚙</span>
+          <span>Я хожу первым</span>
+        </button>
+        <button class="start-btn" id="btn-ai-comp-first">
+          <span class="start-btn-icon">⚙♟</span>
+          <span>Компьютер ходит первым</span>
+        </button>
+        <div class="start-hint">Вы всегда играете золотыми (снизу)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory screen -->
+  <div class="overlay hidden" id="overlay">
+    <div class="overlay-card">
+      <div class="victory-title">Победа!</div>
+      <div class="victory-player" id="victory-player"></div>
+      <button class="restart-btn" id="btn-restart">В главное меню</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

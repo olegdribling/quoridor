@@ -1,0 +1,19 @@
+{
+  "name": "quoridor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "vite": "^6.0.0",
+    "vitest": "^2.0.0"
+  }
+}
